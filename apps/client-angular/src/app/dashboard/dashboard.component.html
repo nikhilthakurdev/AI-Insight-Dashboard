@@ -1,0 +1,76 @@
+<section class="min-h-screen bg-slate-950 text-slate-50 p-6">
+  <header class="mb-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">AI-Insight Dashboard</h1>
+      <p class="text-sm text-slate-400">
+        Signals-based, modular layout showing document summaries and action items.
+      </p>
+    </div>
+    <div class="flex gap-3 text-xs text-slate-400">
+      <span class="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1">
+        AI pipeline: mock JSON mode
+      </span>
+      <span class="hidden rounded-full border border-sky-500/40 bg-sky-500/10 px-3 py-1 md:inline">
+        Layout: angular-gridster2
+      </span>
+    </div>
+  </header>
+
+  <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 shadow-inner">
+    <gridster [options]="options()">
+      <gridster-item *ngFor="let item of widgets()" [item]="item">
+        <article
+          class="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-950/80 p-4 shadow-sm backdrop-blur"
+          [attr.data-widget-id]="item.id"
+        >
+          <header class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-100">
+                <ng-container [ngSwitch]="item.id">
+                  <span *ngSwitchCase="'summary'">Document summary</span>
+                  <span *ngSwitchCase="'actions'">Action items & risks</span>
+                  <span *ngSwitchDefault>Widget</span>
+                </ng-container>
+              </h2>
+              <p class="mt-0.5 text-[11px] text-slate-500">
+                Signals-bound view of the latest analysis.
+              </p>
+            </div>
+            <span class="text-[10px] uppercase tracking-wide text-slate-500">
+              Mock data
+            </span>
+          </header>
+
+          <ng-container [ngSwitch]="item.id">
+            <div *ngSwitchCase="'summary'" class="space-y-2 text-xs text-slate-200">
+              <p>
+                "Operating budget remains within target range, with minor
+                variance driven by energy costs and delayed grant payments."
+              </p>
+              <ul class="list-disc space-y-1 pl-4 text-slate-300">
+                <li>Highlights key trends for leadership in one glance.</li>
+                <li>Ready for replacement with live LLM summaries.</li>
+              </ul>
+            </div>
+
+            <div *ngSwitchCase="'actions'" class="space-y-2 text-xs text-slate-200">
+              <ol class="list-decimal space-y-1 pl-4 text-slate-300">
+                <li>Review budget variance for the current fiscal year.</li>
+                <li>Prepare mitigation plan for potential revenue shortfall.</li>
+                <li>Confirm grant disbursement schedule with funding agencies.</li>
+              </ol>
+              <p class="mt-2 text-[11px] text-amber-400">
+                This tile will later bind directly to `/api/ai/action-items`.
+              </p>
+            </div>
+
+            <p *ngSwitchDefault class="text-xs text-slate-300">
+              Placeholder widget. Use it to host new AI panels such as
+              scenario comparisons or risk heatmaps.
+            </p>
+          </ng-container>
+        </article>
+      </gridster-item>
+    </gridster>
+  </section>
+</section>

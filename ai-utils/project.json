@@ -1,0 +1,31 @@
+{
+  "name": "ai-utils",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "ai-utils/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/ai-utils",
+        "main": "ai-utils/src/index.ts",
+        "tsConfig": "ai-utils/tsconfig.lib.json",
+        "assets": ["ai-utils/*.md"],
+        "format": ["cjs"],
+        "generatePackageJson": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "ai-utils/jest.config.cts"
+      }
+    }
+  }
+}

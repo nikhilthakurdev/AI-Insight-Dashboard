@@ -1,0 +1,17 @@
+@use 'sass:color';
+
+:host {
+  display: block;
+}
+
+gridster {
+  block-size: 480px;
+}
+
+article[data-widget-id='summary'] {
+  border-color: color.adjust(#38bdf8, $lightness: -20%);
+}
+
+article[data-widget-id='actions'] {
+  border-color: color.adjust(#f97316, $lightness: -15%);
+}
